@@ -1,1 +1,447 @@
-hello world
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kurogane Bot — Next-Gen WhatsApp Automation</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            dark: {
+              950: '#07090E',
+              900: '#0B0F19',
+              800: '#111827',
+              700: '#1E293B',
+            },
+            wa: {
+              DEFAULT: '#10B981',
+              glow: '#34D399',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #07090E;
+      color: #F8FAFC;
+    }
+    .grid-bg {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+    .glass-card {
+      background: rgba(17, 24, 39, 0.6);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card:hover {
+      border-color: rgba(16, 185, 129, 0.4);
+      box-shadow: 0 0 30px -10px rgba(16, 185, 129, 0.25);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-300">
+
+  <!-- Navbar -->
+  <header class="fixed top-0 inset-x-0 z-50 border-b border-white/5 bg-dark-950/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-dark-950 font-extrabold text-lg shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition">
+          黒
+        </div>
+        <span class="font-bold text-lg tracking-tight text-white">
+          Kurogane<span class="text-emerald-400">.bot</span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
+        <a href="#fitur" class="hover:text-white transition">Fitur</a>
+        <a href="#demo" class="hover:text-white transition">Live Preview</a>
+        <a href="#perintah" class="hover:text-white transition">Perintah</a>
+        <a href="#harga" class="hover:text-white transition">Sewa Bot</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="https://wa.me/628000000000?text=.menu" target="_blank"
+           class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-dark-950 font-semibold text-sm transition shadow-lg shadow-emerald-500/20 flex items-center gap-2">
+          <span>Chat Bot</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden grid-bg">
+    <!-- Glow Effects -->
+    <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-emerald-500/15 blur-[130px] rounded-full pointer-events-none"></div>
+    <div class="absolute top-40 right-10 w-[300px] h-[300px] bg-indigo-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Content -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-emerald-400 mb-6">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Server Online • Latensi 18ms (Baileys Multi-Device)
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
+            Asisten WhatsApp <br class="hidden sm:block" />
+            <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">
+              Cepat, Pintar & Otomatis.
+            </span>
+          </h1>
+
+          <p class="mt-6 text-slate-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            <strong class="text-slate-200">Kurogane Bot</strong> menghadirkan AI Assistant, downloader media tanpa watermark, pembuat stiker instan, hingga sistem moderasi grup otomatis 24/7 langsung di WhatsApp kamu.
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href="https://wa.me/628000000000?text=.menu" target="_blank"
+               class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-dark-950 font-bold text-sm transition shadow-xl shadow-emerald-500/25 flex items-center justify-center gap-2">
+              Mulai Gunakan Gratis
+            </a>
+            <a href="#perintah"
+               class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold text-sm transition flex items-center justify-center gap-2">
+              Lihat Daftar Command
+            </a>
+          </div>
+
+          <!-- Stats -->
+          <div class="mt-12 pt-8 border-t border-white/5 grid grid-cols-3 gap-6 max-w-lg mx-auto lg:mx-0">
+            <div>
+              <p class="text-2xl font-bold text-white">250+</p>
+              <p class="text-xs text-slate-400 mt-1">Fitur Aktif</p>
+            </div>
+            <div>
+              <p class="text-2xl font-bold text-white">99.9%</p>
+              <p class="text-xs text-slate-400 mt-1">Uptime Server</p>
+            </div>
+            <div>
+              <p class="text-2xl font-bold text-emerald-400">12.4K+</p>
+              <p class="text-xs text-slate-400 mt-1">Pengguna Aktif</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Content: Interactive WhatsApp Mockup -->
+        <div id="demo" class="lg:col-span-5">
+          <div class="rounded-2xl bg-dark-900 border border-white/10 shadow-2xl overflow-hidden max-w-md mx-auto">
+            <!-- WA Header -->
+            <div class="bg-dark-800 px-4 py-3.5 border-b border-white/5 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-emerald-500 to-cyan-500 flex items-center justify-center font-bold text-dark-950">
+                  黒
+                </div>
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <h3 class="text-sm font-bold text-white">Kurogane Bot</h3>
+                    <span class="px-1.5 py-0.5 text-[10px] font-semibold bg-emerald-500/20 text-emerald-400 rounded">BOT</span>
+                  </div>
+                  <p class="text-xs text-emerald-400">online</p>
+                </div>
+              </div>
+              <span class="text-xs font-mono text-slate-500">v4.2</span>
+            </div>
+
+            <!-- Chat Body -->
+            <div id="chat-box" class="p-4 space-y-3 h-80 overflow-y-auto bg-[#090D16] text-sm">
+              <!-- Bot Welcome -->
+              <div class="flex flex-col items-start max-w-[85%]">
+                <div class="bg-dark-800 border border-white/5 text-slate-200 px-3.5 py-2.5 rounded-2xl rounded-tl-sm">
+                  Konnichiwa! Ketik <code class="text-emerald-400 font-mono">.menu</code> atau klik tombol command di bawah untuk mencoba respon Kurogane.
+                </div>
+                <span class="text-[10px] text-slate-500 mt-1 ml-1">16:08</span>
+              </div>
+
+              <!-- User Command -->
+              <div class="flex flex-col items-end ml-auto max-w-[85%]">
+                <div class="bg-emerald-600/20 border border-emerald-500/30 text-emerald-100 px-3.5 py-2.5 rounded-2xl rounded-tr-sm font-mono text-xs">
+                  .ai jelaskan black hole dalam 1 kalimat
+                </div>
+                <span class="text-[10px] text-slate-500 mt-1 mr-1">16:08 ✓✓</span>
+              </div>
+
+              <!-- Bot Reply -->
+              <div class="flex flex-col items-start max-w-[88%]">
+                <div class="bg-dark-800 border border-white/5 text-slate-200 px-3.5 py-2.5 rounded-2xl rounded-tl-sm leading-relaxed">
+                  <span class="text-xs font-semibold text-emerald-400 block mb-1">⚡ Kurogane AI</span>
+                  Black hole adalah wilayah di ruang-waktu dengan gravitasi ekstrem sehingga tidak ada materi maupun cahaya yang dapat lolos darinya.
+                </div>
+                <span class="text-[10px] text-slate-500 mt-1 ml-1">16:09</span>
+              </div>
+            </div>
+
+            <!-- Interactive Quick Command Buttons -->
+            <div class="p-3 bg-dark-800 border-t border-white/5">
+              <p class="text-[11px] text-slate-400 mb-2">Klik command untuk simulasi:</p>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="simulateChat('.sticker', '🖼️ Mengubah gambar menjadi stiker WebP HD... Selesai dalam 0.4s!')"
+                        class="px-2.5 py-1 rounded-md bg-white/5 hover:bg-emerald-500/20 hover:text-emerald-300 border border-white/10 text-xs font-mono transition">
+                  .sticker
+                </button>
+                <button onclick="simulateChat('.tiktok https://vt.tiktok.com/...', '🎬 Video TikTok berhasil diunduh tanpa watermark (1080p • 4.2 MB).')"
+                        class="px-2.5 py-1 rounded-md bg-white/5 hover:bg-emerald-500/20 hover:text-emerald-300 border border-white/10 text-xs font-mono transition">
+                  .tiktok
+                </button>
+                <button onclick="simulateChat('.antilink on', '🛡️ Proteksi Anti-Link grup telah diaktifkan. Pelanggar otomatis di-kick.')"
+                        class="px-2.5 py-1 rounded-md bg-white/5 hover:bg-emerald-500/20 hover:text-emerald-300 border border-white/10 text-xs font-mono transition">
+                  .antilink on
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="fitur" class="py-20 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-emerald-400 font-mono text-xs uppercase tracking-widest">Kemampuan Utama</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Semua Utilitas dalam Satu Nomor</h2>
+        <p class="text-slate-400 mt-3 text-sm sm:text-base">Dirancang dengan arsitektur ringan agar tetap responsif bahkan di grup dengan ratusan anggota.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div class="glass-card p-6 rounded-2xl transition duration-300">
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-white">Kurogane AI & Vision</h3>
+          <p class="text-slate-400 text-sm mt-2 leading-relaxed">Tanya jawab cerdas, rangkum dokumen, terjemahkan bahasa, hingga analisis gambar yang kamu kirim langsung di chat.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="glass-card p-6 rounded-2xl transition duration-300">
+          <div class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-white">Multi-Platform Downloader</h3>
+          <p class="text-slate-400 text-sm mt-2 leading-relaxed">Unduh video & audio dari TikTok (No Watermark), Instagram Reels, YouTube MP3/MP4, dan Pinterest cukup dengan kirim tautan.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="glass-card p-6 rounded-2xl transition duration-300">
+          <div class="w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 0 1-6.364 0M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75Zm-.375 0h.008v.015h-.008V9.75Zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75Zm-.375 0h.008v.015h-.008V9.75Z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-white">Instant Sticker Studio</h3>
+          <p class="text-slate-400 text-sm mt-2 leading-relaxed">Ubah foto, GIF, atau video pendek menjadi stiker WhatsApp tajam dengan auto-crop dan dukungan teks meme kustom.</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="glass-card p-6 rounded-2xl transition duration-300">
+          <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-white">Group Guard & Moderation</h3>
+          <p class="text-slate-400 text-sm mt-2 leading-relaxed">Jaga komunitas tetap bersih dengan filter anti-link, anti-spam, pesan sambutan otomatis, dan sistem peringatan member.</p>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="glass-card p-6 rounded-2xl transition duration-300">
+          <div class="w-11 h-11 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400 mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.25 6.087c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.036-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959v0a.64.64 0 0 1-.657.643 48.39 48.39 0 0 1-4.163-.3c.186 1.613.293 3.25.315 4.907a.656.656 0 0 1-.658.663v0c-.355 0-.676-.186-.959-.401a1.647 1.647 0 0 0-1.003-.349c-1.036 0-1.875 1.007-1.875 2.25s.84 2.25 1.875 2.25c.369 0 .713-.128 1.003-.349.283-.215.604-.401.959-.401v0c.31 0 .555.26.532.57a48.039 48.039 0 0 1-.642 5.056c1.518.19 3.058.309 4.616.354a.64.64 0 0 0 .657-.643v0c0-.355-.186-.676-.401-.959a1.647 1.647 0 0 1-.349-1.003c0-1.035 1.008-1.875 2.25-1.875 1.243 0 2.25.84 2.25 1.875 0 .369-.128.713-.349 1.003-.215.283-.4.604-.4.959v0c0 .333.277.599.61.58a48.1 48.1 0 0 0 5.427-.63 48.05 48.05 0 0 0 .582-4.717.532.532 0 0 0-.533-.57v0c-.355 0-.676.186-.959.401-.29.221-.634.349-1.003.349-1.035 0-1.875-1.007-1.875-2.25s.84-2.25 1.875-2.25c.37 0 .713.128 1.003.349.283.215.604.401.96.401v0a.656.656 0 0 0 .658-.663 48.422 48.422 0 0 0-.37-5.36c-1.886.342-3.81.574-5.766.689a.578.578 0 0 1-.61-.58v0Z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-white">Mini Games & RPG</h3>
+          <p class="text-slate-400 text-sm mt-2 leading-relaxed">Ramaikan obrolan grup dengan tebak gambar, family 100, sistem level, hingga petualangan RPG berbasis teks.</p>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="glass-card p-6 rounded-2xl transition duration-300">
+          <div class="w-11 h-11 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-400 mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-white">Zero Delay & Anti-Banned</h3>
+          <p class="text-slate-400 text-sm mt-2 leading-relaxed">Berjalan di atas dedicated VPS NVMe dengan manajemen antrean pesan pintar agar tetap stabil 24 jam penuh.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Commands Table -->
+  <section id="perintah" class="py-20 bg-dark-900/50 border-t border-white/5">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <span class="text-emerald-400 font-mono text-xs uppercase tracking-widest">Cheat Sheet</span>
+        <h2 class="text-3xl font-bold text-white mt-2">Perintah Populer</h2>
+      </div>
+
+      <div class="rounded-2xl border border-white/10 bg-dark-950 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-white/5 text-slate-300 font-semibold border-b border-white/10">
+              <tr>
+                <th class="py-3.5 px-5">Command</th>
+                <th class="py-3.5 px-5">Kategori</th>
+                <th class="py-3.5 px-5">Deskripsi Singkat</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/5 text-slate-400">
+              <tr class="hover:bg-white/[0.02]">
+                <td class="py-3.5 px-5 font-mono text-emerald-400">.ai [pertanyaan]</td>
+                <td class="py-3.5 px-5"><span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-xs">AI</span></td>
+                <td class="py-3.5 px-5">Tanya apa saja atau minta bantuan coding & menulis</td>
+              </tr>
+              <tr class="hover:bg-white/[0.02]">
+                <td class="py-3.5 px-5 font-mono text-emerald-400">.s / .sticker</td>
+                <td class="py-3.5 px-5"><span class="px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 text-xs">Tools</span></td>
+                <td class="py-3.5 px-5">Ubah gambar/video yang di-reply menjadi stiker</td>
+              </tr>
+              <tr class="hover:bg-white/[0.02]">
+                <td class="py-3.5 px-5 font-mono text-emerald-400">.tt [url]</td>
+                <td class="py-3.5 px-5"><span class="px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-400 text-xs">Media</span></td>
+                <td class="py-3.5 px-5">Download video TikTok HD tanpa watermark</td>
+              </tr>
+              <tr class="hover:bg-white/[0.02]">
+                <td class="py-3.5 px-5 font-mono text-emerald-400">.hidetag [teks]</td>
+                <td class="py-3.5 px-5"><span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 text-xs">Admin</span></td>
+                <td class="py-3.5 px-5">Mention seluruh anggota grup secara tersembunyi</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="harga" class="py-20 border-t border-white/5">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center max-w-xl mx-auto mb-14">
+        <span class="text-emerald-400 font-mono text-xs uppercase tracking-widest">Paket Akses</span>
+        <h2 class="text-3xl font-bold text-white mt-2">Pilih Paket Sesuai Kebutuhan</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 items-center">
+        <!-- Free -->
+        <div class="glass-card p-7 rounded-2xl">
+          <h3 class="text-lg font-bold text-white">Free User</h3>
+          <p class="text-slate-400 text-xs mt-1">Cocok untuk pemakaian pribadi ringan</p>
+          <div class="my-6">
+            <span class="text-3xl font-extrabold text-white">Rp 0</span>
+            <span class="text-slate-500 text-sm"> / selamanya</span>
+          </div>
+          <ul class="space-y-3 text-sm text-slate-300 mb-8">
+            <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> 25 Limit harian</li>
+            <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Stiker & Downloader standar</li>
+            <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Akses Kurogane AI dasar</li>
+          </ul>
+          <a href="https://wa.me/628000000000?text=.menu" class="block text-center py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-semibold transition">
+            Pakai Sekarang
+          </a>
+        </div>
+
+        <!-- Premium (Highlight) -->
+        <div class="relative p-7 rounded-2xl bg-gradient-to-b from-emerald-950/50 to-dark-900 border border-emerald-500/40 shadow-2xl shadow-emerald-500/10">
+          <span class="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-emerald-500 text-dark-950 text-xs font-bold">
+            PALING POPULER
+          </span>
+          <h3 class="text-lg font-bold text-white">Sewa Grup + Premium</h3>
+          <p class="text-slate-400 text-xs mt-1">Untuk komunitas & grup aktif 24/7</p>
+          <div class="my-6">
+            <span class="text-3xl font-extrabold text-white">Rp 15.000</span>
+            <span class="text-slate-400 text-sm"> / bulan</span>
+          </div>
+          <ul class="space-y-3 text-sm text-slate-200 mb-8">
+            <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Masukkan bot ke 1 Grup WA</li>
+            <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Unlimited Limit & Tanpa Cooldown</li>
+            <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Fitur Moderasi Grup Lengkap</li>
+            <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Prioritas Server VIP</li>
+          </ul>
+          <a href="https://wa.me/628000000000?text=Halo%20Admin,%20mau%20sewa%20Kurogane%20Bot" class="block text-center py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-dark-950 text-sm font-bold transition shadow-lg shadow-emerald-500/25">
+            Sewa Sekarang
+          </a>
+        </div>
+
+        <!-- Permanent -->
+        <div class="glass-card p-7 rounded-2xl">
+          <h3 class="text-lg font-bold text-white">Permanent VIP</h3>
+          <p class="text-slate-400 text-xs mt-1">Sekali bayar untuk akses tanpa batas</p>
+          <div class="my-6">
+            <span class="text-3xl font-extrabold text-white">Rp 50.000</span>
+            <span class="text-slate-500 text-sm"> / permanen</span>
+          </div>
+          <ul class="space-y-3 text-sm text-slate-300 mb-8">
+            <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Maksimal 2 Grup Permanen</li>
+            <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Unlimited AI & HD Downloader</li>
+            <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Custom Welcome & Prefix</li>
+          </ul>
+          <a href="https://wa.me/628000000000?text=Halo%20Admin,%20minat%20VIP%20Permanen" class="block text-center py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-semibold transition">
+            Hubungi Owner
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/5 py-10 bg-dark-950">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-slate-300">Kurogane.bot</span>
+        <span>•</span>
+        <span>Built for WhatsApp Automation</span>
+      </div>
+      <p>&copy; 2026 Kurogane Project. Tidak terafiliasi dengan WhatsApp Inc.</p>
+    </div>
+  </footer>
+
+  <!-- Interactive Chat Simulation Script -->
+  <script>
+    function simulateChat(cmd, reply) {
+      const chatBox = document.getElementById('chat-box');
+      
+      const userBubble = `
+        <div class="flex flex-col items-end ml-auto max-w-[85%]">
+          <div class="bg-emerald-600/20 border border-emerald-500/30 text-emerald-100 px-3.5 py-2 rounded-2xl rounded-tr-sm font-mono text-xs">
+            ${cmd}
+          </div>
+        </div>
+      `;
+      chatBox.insertAdjacentHTML('beforeend', userBubble);
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      setTimeout(() => {
+        const botBubble = `
+          <div class="flex flex-col items-start max-w-[88%]">
+            <div class="bg-dark-800 border border-white/5 text-slate-200 px-3.5 py-2.5 rounded-2xl rounded-tl-sm leading-relaxed">
+              <span class="text-xs font-semibold text-emerald-400 block mb-1">⚡ Kurogane Bot</span>
+              ${reply}
+            </div>
+          </div>
+        `;
+        chatBox.insertAdjacentHTML('beforeend', botBubble);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }, 350);
+    }
+  </script>
+</body>
+</html>
