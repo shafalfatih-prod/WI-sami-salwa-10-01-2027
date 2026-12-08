@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RSVP Undangan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased max-w-md mx-auto my-8 px-4">
+
+  <!-- KARTU FORM & STATUS RSVP -->
+  <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm mb-6">
+    <div id="loading" class="text-sm text-slate-500 text-center py-4">Memeriksa kode undangan...</div>
+
+    <div id="invalid-box" class="hidden text-center py-2">
+      <h3 class="text-lg font-bold text-red-600">Akses Ditolak</h3>
+      <p class="text-sm text-slate-600 mt-1">Maaf, link undangan tidak valid atau kode ID tidak ditemukan.</p>
+    </div>
+
+    <!-- TAMPILAN JIKA SUDAH MENGISI -->
+    <div id="already-submitted-box" class="hidden">
+      <h3 class="text-lg font-bold text-slate-800">Terima Kasih, <span id="done-nama"></span>!</h3>
+      <p class="text-sm text-slate-600 mt-1">Konfirmasi kehadiranmu sudah tercatat:</p>
+      <p class="text-sm mt-3"><strong>Kehadiran:</strong> <span id="done-kehadiran"></span></p>
+      
+      <div id="done-pesan" class="bg-slate-50 border-l-4 border-slate-800 p-3 rounded-r-md my-3 text-sm text-slate-700 whitespace-pre-line"></div>
+
+      <div class="flex gap-2.5 mt-4">
+        <button type="button" id="btn-edit-rsvp" class="w-full py-2.5 px-4 rounded-lg text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition disabled:opacity-50">
+          Edit RSVP
+        </button>
+        <button type="button" id="btn-delete-rsvp" class="w-full py-2.5 px-4 rounded-lg text-sm font-semibold bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 transition disabled:opacity-50">
+          Hapus
+        </button>
+      </div>
+    </div>
+
+    <!-- FORM ISI BARU / MODE EDIT -->
+    <form id="rsvp-form" class="hidden">
+      <h3 id="form-title" class="text-lg font-bold text-slate-800">Halo, <span id="form-nama"></span>!</h3>
+      <p id="form-subtitle" class="text-sm text-slate-600 mt-1">Silakan konfirmasi kehadiranmu:</p>
+      
+      <label for="kehadiran" class="block mt-3 text-sm font-semibold text-slate-700">Kehadiran</label>
+      <select id="kehadiran" required class="w-full mt-1.5 p-2.5 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-slate-800">
+        <option value="">-- Pilih Kehadiran --</option>
+        <option value="Hadir">Hadir</option>
+        <option value="Tidak Hadir">Tidak Hadir</option>
+      </select>
+
+      <label for="pesan" class="block mt-3 text-sm font-semibold text-slate-700">Ucapan & Doa</label>
+      <textarea id="pesan" rows="4" placeholder="Tulis pesan untuk mempelai..." required class="w-full mt-1.5 p-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-800"></textarea>
+
+      <div class="flex gap-2.5 mt-4">
+        <button type="button" id="btn-cancel-edit" class="hidden w-full py-2.5 px-4 rounded-lg text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition">
+          Batal
+        </button>
+        <button type="submit" id="btn-submit" class="w-full py-2.5 px-4 rounded-lg text-sm font-bold bg-slate-800 hover:bg-slate-900 text-white transition disabled:bg-slate-400">
+          Kirim RSVP
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- KARTU PREVIEW 3 UCAPAN TERBARU -->
+  <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm mb-6">
+    <div class="flex justify-between items-center pb-3 mb-2 border-b border-slate-100">
+      <h3 class="text-base font-bold text-slate-800">Ucapan & Doa</h3>
+      <span id="rsvp-count" class="bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full text-xs font-bold">0 Ucapan</span>
+    </div>
+
+    <div id="rsvp-preview-container" class="divide-y divide-slate-100">
+      <div class="text-center text-slate-500 text-sm py-5">Memuat daftar ucapan...</div>
+    </div>
+
+    <button type="button" id="btn-open-modal" class="hidden w-full mt-4 py-2.5 px-4 rounded-lg text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition"></button>
+  </div>
+
+  <!-- POP-UP MODAL SEMUA UCAPAN -->
+  <div id="rsvp-modal" class="hidden fixed inset-0 bg-black/55 backdrop-blur-[1px] flex justify-center items-center p-4 z-50" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white w-full max-w-md max-h-[82vh] rounded-xl flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex justify-between items-center px-5 py-3.5 border-b border-slate-200 bg-white shrink-0">
+        <h3 id="modal-title" class="text-base font-bold text-slate-800">Semua Ucapan & Doa</h3>
+        <button type="button" id="btn-close-modal" aria-label="Tutup" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-lg font-bold transition">
+          &times;
+        </button>
+      </div>
+      <div id="rsvp-modal-container" class="px-5 pb-5 overflow-y-auto divide-y divide-slate-100 overscroll-contain"></div>
+    </div>
+  </div>
+
+  <script>
+    // GANTI DENGAN URL WEB APP APPS SCRIPT KAMU
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxgeyZtezLXZq_GoobETMZ4cuq3GFMmpWKJt6OY1wxJygMxnDzl8U05Tx0RkWAzG9sd/exec';
+
+    const guestId = new URLSearchParams(window.location.search).get('id');
+    const loadingEl = document.getElementById('loading');
+    const invalidEl = document.getElementById('invalid-box');
+    const doneEl = document.getElementById('already-submitted-box');
+    const formEl = document.getElementById('rsvp-form');
+    const modalEl = document.getElementById('rsvp-modal');
+    const openModalBtn = document.getElementById('btn-open-modal');
+
+    let currentGuestData = null;
+    let isEditMode = false;
+
+    const MAX_PREVIEW_CHARS = 160;
+    const MAX_PREVIEW_LINES = 3;
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function getTruncatedText(text) {
+      const lines = text.split('\n');
+      let shortText = text;
+      let isTruncated = false;
+
+      if (lines.length > MAX_PREVIEW_LINES) {
+        shortText = lines.slice(0, MAX_PREVIEW_LINES).join('\n');
+        isTruncated = true;
+      }
+      if (shortText.length > MAX_PREVIEW_CHARS) {
+        shortText = shortText.slice(0, MAX_PREVIEW_CHARS).trimEnd();
+        isTruncated = true;
+      }
+      return { isTruncated, shortText: isTruncated ? shortText + '...' : text };
+    }
+
+    function formatWaktuRelatif(waktuStr) {
+      if (!waktuStr) return '';
+      const rawStr = String(waktuStr);
+      const editedSuffix = rawStr.includes('(diedit)') ? ' • diedited' : '';
+
+      let parsedDate = null;
+      const match = rawStr.match(/(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}):(\d{2}):(\d{2})/);
+      if (match) {
+        const [, d, m, y, hr, min, sec] = match;
+        parsedDate = new Date(`${y}-${m}-${d}T${hr}:${min}:${sec}+07:00`);
+      } else {
+        const fallback = new Date(rawStr.replace('(diedit)', '').trim());
+        if (!isNaN(fallback.getTime())) parsedDate = fallback;
+      }
+
+      if (!parsedDate || isNaN(parsedDate.getTime())) return rawStr;
+
+      const diffMin = Math.floor((new Date() - parsedDate) / 60000);
+      const diffHr = Math.floor(diffMin / 60);
+      const diffDay = Math.floor(diffHr / 24);
+
+      if (diffMin < 1) return `Baru saja${editedSuffix}`;
+      if (diffMin < 60) return `${diffMin} menit yang lalu${editedSuffix}`;
+      if (diffHr < 24) return `${diffHr} jam yang lalu${editedSuffix}`;
+      if (diffDay < 7) return `${diffDay} hari yang lalu${editedSuffix}`;
+
+      const bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      const jam = String(parsedDate.getHours()).padStart(2, '0');
+      const mnt = String(parsedDate.getMinutes()).padStart(2, '0');
+      return `${parsedDate.getDate()} ${bulan[parsedDate.getMonth()]} ${parsedDate.getFullYear()}, ${jam}:${mnt} WIB${editedSuffix}`;
+    }
+
+    function buildRsvpItemHTML(item, index, scope) {
+      const isHadir = item.kehadiran === 'Hadir';
+      const badgeStyle = isHadir ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800';
+      const rawMsg = String(item.pesan || '');
+      const { isTruncated, shortText } = getTruncatedText(rawMsg);
+      const msgId = `msg-${scope}-${index}`;
+
+      return `
+        <div class="py-3.5 first:pt-2 last:pb-1">
+          <div class="flex justify-between items-center gap-2 mb-1">
+            <span class="font-bold text-sm text-slate-800">${escapeHTML(item.nama_tamu)}</span>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full font-semibold whitespace-nowrap ${badgeStyle}">
+              ${escapeHTML(item.kehadiran)}
+            </span>
+          </div>
+          <p id="${msgId}" data-expanded="false" class="text-sm leading-relaxed text-slate-700 whitespace-pre-line break-words">${escapeHTML(shortText)}</p>
+          ${isTruncated ? `<button type="button" class="btn-read-more text-xs font-semibold text-blue-600 hover:underline mt-1 block" data-target="${msgId}" data-full="${escapeHTML(rawMsg)}" data-short="${escapeHTML(shortText)}">Baca selengkapnya</button>` : ''}
+          <span class="text-xs text-slate-400 block mt-1.5">${escapeHTML(formatWaktuRelatif(item.waktu_submit))}</span>
+        </div>
+      `;
+    }
+
+    // Baca selengkapnya / Sembunyikan
+    document.addEventListener('click', (e) => {
+      if (!e.target.classList.contains('btn-read-more')) return;
+      const btn = e.target;
+      const targetEl = document.getElementById(btn.dataset.target);
+      if (!targetEl) return;
+
+      const expanded = targetEl.dataset.expanded === 'true';
+      targetEl.textContent = expanded ? btn.dataset.short : btn.dataset.full;
+      targetEl.dataset.expanded = expanded ? 'false' : 'true';
+      btn.textContent = expanded ? 'Baca selengkapnya' : 'Sembunyikan';
+    });
+
+    // Modal Controls
+    const openModal = () => { modalEl.classList.remove('hidden'); document.body.classList.add('overflow-hidden'); };
+    const closeModal = () => { modalEl.classList.add('hidden'); document.body.classList.remove('overflow-hidden'); };
+
+    openModalBtn.addEventListener('click', openModal);
+    document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+    modalEl.addEventListener('click', (e) => { if (e.target === modalEl) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modalEl.classList.contains('hidden')) closeModal(); });
+
+    // Edit & Hapus RSVP
+    document.getElementById('btn-edit-rsvp').addEventListener('click', () => {
+      if (!currentGuestData) return;
+      isEditMode = true;
+      document.getElementById('form-title').textContent = `Edit RSVP - ${currentGuestData.nama_tamu}`;
+      document.getElementById('form-subtitle').textContent = 'Perbarui kehadiran atau ucapanmu di bawah ini:';
+      document.getElementById('kehadiran').value = currentGuestData.kehadiran;
+      document.getElementById('pesan').value = currentGuestData.pesan;
+      document.getElementById('btn-submit').textContent = 'Simpan Perubahan';
+      document.getElementById('btn-cancel-edit').classList.remove('hidden');
+
+      doneEl.classList.add('hidden');
+      formEl.classList.remove('hidden');
+    });
+
+    document.getElementById('btn-cancel-edit').addEventListener('click', () => {
+      isEditMode = false;
+      formEl.classList.add('hidden');
+      doneEl.classList.remove('hidden');
+    });
+
+    document.getElementById('btn-delete-rsvp').addEventListener('click', async () => {
+      if (!confirm('Yakin ingin menghapus konfirmasi kehadiran dan ucapanmu?')) return;
+      const btnDel = document.getElementById('btn-delete-rsvp');
+      const btnEdt = document.getElementById('btn-edit-rsvp');
+      btnDel.disabled = btnEdt.disabled = true;
+      btnDel.textContent = 'Menghapus...';
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'delete_rsvp', id: guestId })
+        });
+        const result = await res.json();
+        alert(result.message);
+        if (result.status === 'success') location.reload();
+        else { btnDel.disabled = btnEdt.disabled = false; btnDel.textContent = 'Hapus'; }
+      } catch {
+        alert('Terjadi kesalahan saat menghapus RSVP.');
+        btnDel.disabled = btnEdt.disabled = false;
+        btnDel.textContent = 'Hapus';
+      }
+    });
+
+    // Load Data Tamu & Daftar Publik
+    async function checkGuestId() {
+      if (!guestId) { loadingEl.classList.add('hidden'); invalidEl.classList.remove('hidden'); return; }
+      try {
+        const res = await fetch(`${SCRIPT_URL}?id=${encodeURIComponent(guestId)}`);
+        const result = await res.json();
+        loadingEl.classList.add('hidden');
+
+        if (!result.valid) {
+          invalidEl.classList.remove('hidden');
+        } else if (result.sudah_kirim) {
+          currentGuestData = result.data;
+          document.getElementById('done-nama').textContent = result.data.nama_tamu;
+          document.getElementById('done-kehadiran').textContent = result.data.kehadiran;
+          document.getElementById('done-pesan').textContent = result.data.pesan;
+          doneEl.classList.remove('hidden');
+        } else {
+          currentGuestData = result.data;
+          document.getElementById('form-nama').textContent = result.data.nama_tamu;
+          formEl.classList.remove('hidden');
+        }
+      } catch {
+        loadingEl.textContent = 'Gagal terhubung ke server.';
+      }
+    }
+
+    async function loadRsvpList() {
+      const previewBox = document.getElementById('rsvp-preview-container');
+      const modalBox = document.getElementById('rsvp-modal-container');
+      try {
+        const res = await fetch(`${SCRIPT_URL}?action=public_list`);
+        const result = await res.json();
+
+        if (result.status === 'success' && Array.isArray(result.data)) {
+          const all = result.data;
+          document.getElementById('rsvp-count').textContent = `${all.length} Ucapan`;
+          document.getElementById('modal-title').textContent = `Semua Ucapan & Doa (${all.length})`;
+
+          if (all.length === 0) {
+            previewBox.innerHTML = '<div class="text-center text-slate-500 text-sm py-5">Belum ada ucapan yang masuk. Jadilah yang pertama!</div>';
+            return;
+          }
+
+          previewBox.innerHTML = all.slice(0, 3).map((item, i) => buildRsvpItemHTML(item, i, 'preview')).join('');
+
+          if (all.length > 3) {
+            modalBox.innerHTML = all.map((item, i) => buildRsvpItemHTML(item, i, 'modal')).join('');
+            openModalBtn.textContent = `Lihat ${all.length - 3} ucapan lainnya`;
+            openModalBtn.classList.remove('hidden');
+          }
+        } else {
+          previewBox.innerHTML = '<div class="text-center text-slate-500 text-sm py-5">Gagal memuat daftar ucapan.</div>';
+        }
+      } catch {
+        previewBox.innerHTML = '<div class="text-center text-slate-500 text-sm py-5">Terjadi kesalahan saat memuat ucapan.</div>';
+      }
+    }
+
+    // Submit Form (Baru / Edit)
+    formEl.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btn-submit');
+      const btnCancel = document.getElementById('btn-cancel-edit');
+      btn.disabled = btnCancel.disabled = true;
+      btn.textContent = isEditMode ? 'Menyimpan...' : 'Mengirim...';
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: isEditMode ? 'edit_rsvp' : 'rsvp',
+            id: guestId,
+            kehadiran: document.getElementById('kehadiran').value,
+            pesan: document.getElementById('pesan').value
+          })
+        });
+        const result = await res.json();
+        alert(result.message);
+        if (result.status === 'success') location.reload();
+        else {
+          btn.disabled = btnCancel.disabled = false;
+          btn.textContent = isEditMode ? 'Simpan Perubahan' : 'Kirim RSVP';
+        }
+      } catch {
+        alert('Terjadi kesalahan saat mengirim data.');
+        btn.disabled = btnCancel.disabled = false;
+        btn.textContent = isEditMode ? 'Simpan Perubahan' : 'Kirim RSVP';
+      }
+    });
+
+    checkGuestId();
+    loadRsvpList();
+  </script>
+</body>
+</html>
