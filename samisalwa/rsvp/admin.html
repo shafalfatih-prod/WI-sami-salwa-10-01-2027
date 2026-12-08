@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin RSVP - Sami & Salwa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen pb-10">
+
+  <!-- LOGIN BOX -->
+  <div id="login-box" class="max-w-sm mx-auto px-4 pt-20">
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+      <h2 class="text-xl font-bold text-slate-900">Admin RSVP Login</h2>
+      <p class="text-sm text-slate-500 mt-1">Masukkan PIN Admin untuk mengelola daftar tamu.</p>
+      <form id="login-form" class="mt-4 space-y-3">
+        <input type="password" id="pin-input" placeholder="Masukkan PIN..." required
+          class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-900">
+        <button type="submit"
+          class="w-full py-2.5 px-4 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm rounded-xl transition">
+          Masuk
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DASHBOARD ADMIN -->
+  <div id="admin-panel" class="hidden max-w-5xl mx-auto px-4 pt-5">
+    
+    <!-- TOP BAR -->
+    <div class="flex items-center justify-between mb-5">
+      <div>
+        <h1 class="text-xl font-bold text-slate-900">Kelola Tamu RSVP</h1>
+        <p class="text-xs text-slate-500">Sami & Salwa</p>
+      </div>
+      <button onclick="logout()"
+        class="px-3.5 py-2 text-xs font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded-xl shadow-sm transition">
+        Keluar
+      </button>
+    </div>
+
+    <!-- STATISTIK RINGKAS (2x2 di Mobile, 4 Kolom di Desktop) -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-5">
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+        <span class="text-xs text-slate-500 block">Total Tamu</span>
+        <strong id="stat-total" class="text-xl font-bold text-slate-900">0</strong>
+      </div>
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+        <span class="text-xs text-emerald-600 font-medium block">Hadir</span>
+        <strong id="stat-hadir" class="text-xl font-bold text-emerald-700">0</strong>
+      </div>
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+        <span class="text-xs text-amber-600 font-medium block">Tidak Hadir</span>
+        <strong id="stat-tidak" class="text-xl font-bold text-amber-700">0</strong>
+      </div>
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+        <span class="text-xs text-slate-500 block">Belum Isi</span>
+        <strong id="stat-belum" class="text-xl font-bold text-slate-600">0</strong>
+      </div>
+    </div>
+
+    <!-- FORM TAMBAH TAMU & TEMPLATE WA -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+      <!-- FORM TAMBAH TAMU -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+        <h2 class="text-base font-bold text-slate-900">Tambah Tamu Baru</h2>
+        <form id="create-form" class="mt-3 space-y-2.5">
+          <input type="text" id="new-nama" placeholder="Nama tamu (cth: Bpk. Ahmad & Keluarga)" required
+            class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-900">
+          <button type="submit" id="btn-create"
+            class="w-full py-2.5 px-4 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm rounded-xl transition disabled:opacity-50">
+            + Tambah & Generate ID
+          </button>
+        </form>
+        <p class="text-[11px] text-slate-500 mt-3 break-all">
+          Domain aktif: <strong id="display-domain" class="text-slate-700"></strong>
+        </p>
+      </div>
+
+      <!-- PENGATURAN TEMPLATE PESAN WA (Bisa dilipat di mobile agar hemat ruang) -->
+      <details class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm group" open>
+        <summary class="flex items-center justify-between cursor-pointer list-none">
+          <span class="text-base font-bold text-slate-900">Template Copy Teks WA</span>
+          <span class="text-xs text-slate-500 group-open:hidden">Ketuk untuk buka</span>
+        </summary>
+        <div class="mt-3">
+          <div class="flex justify-end mb-1.5">
+            <button type="button" onclick="resetTemplate()"
+              class="px-2.5 py-1 text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition">
+              Reset Default
+            </button>
+          </div>
+          <textarea id="wa-template" rows="4" oninput="saveTemplate()"
+            class="w-full p-2.5 text-xs leading-relaxed border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-900"></textarea>
+          <p class="text-[11px] text-slate-500 mt-1.5">
+            Gunakan <code class="bg-slate-100 px-1 rounded">{nama}</code> dan <code class="bg-slate-100 px-1 rounded">{link}</code>.
+          </p>
+        </div>
+      </details>
+    </div>
+
+    <!-- FILTER & PENCARIAN -->
+    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm mb-4">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-base font-bold text-slate-900">
+          Daftar Tamu (<span id="count-tamu">0</span>)
+        </h2>
+        <button onclick="loadGuests()"
+          class="px-3 py-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition">
+          ↻ Refresh
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <input type="text" id="search-input" placeholder="Cari nama atau ID tamu..." oninput="renderCards()"
+          class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-900">
+        
+        <div class="grid grid-cols-2 gap-2">
+          <select id="filter-status" onchange="renderCards()"
+            class="w-full px-3 py-2.5 text-xs sm:text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+            <option value="all">Semua Status</option>
+            <option value="aktif" selected>Aktif Saja</option>
+            <option value="hidden">Hidden</option>
+          </select>
+
+          <select id="filter-kehadiran" onchange="renderCards()"
+            class="w-full px-3 py-2.5 text-xs sm:text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+            <option value="all">Semua Kehadiran</option>
+            <option value="Hadir">Hadir</option>
+            <option value="Tidak Hadir">Tidak Hadir</option>
+            <option value="belum">Belum Isi</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOADING & EMPTY STATE -->
+    <div id="table-loading" class="text-center py-10 text-sm text-slate-500">Memuat data tamu...</div>
+    <div id="empty-state" class="hidden text-center py-10 bg-white rounded-2xl border border-slate-200 text-sm text-slate-500">
+      Tidak ada tamu yang cocok dengan filter pencarian.
+    </div>
+
+    <!-- CONTAINER DAFTAR CARD TAMU -->
+    <div id="guest-cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+  </div>
+
+  <!-- MODAL UPDATE TAMU (Bottom-sheet di HP, Centered Modal di Desktop) -->
+  <div id="edit-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-[1px] flex items-end sm:items-center justify-center p-0 sm:p-4 z-50">
+    <div class="bg-white w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-5 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="text-base font-bold text-slate-900">Edit Tamu (<span id="edit-id-label" class="font-mono text-slate-600"></span>)</h3>
+        <button type="button" onclick="closeEditModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">&times;</button>
+      </div>
+
+      <form id="edit-form" class="mt-3 space-y-3">
+        <input type="hidden" id="edit-id">
+        
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Tamu</label>
+          <input type="text" id="edit-nama" required
+            class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-900">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Kehadiran</label>
+          <select id="edit-kehadiran"
+            class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+            <option value="">(Belum mengisi)</option>
+            <option value="Hadir">Hadir</option>
+            <option value="Tidak Hadir">Tidak Hadir</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Pesan / Ucapan</label>
+          <textarea id="edit-pesan" rows="3" placeholder="Kosongkan kehadiran & pesan jika ingin mereset RSVP tamu"
+            class="w-full p-3 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-900"></textarea>
+        </div>
+
+        <div class="flex gap-2.5 pt-2">
+          <button type="button" onclick="closeEditModal()"
+            class="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm rounded-xl transition">
+            Batal
+          </button>
+          <button type="submit" id="btn-save-edit"
+            class="w-full py-2.5 px-4 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm rounded-xl transition disabled:opacity-50">
+            Simpan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg z-50 whitespace-nowrap"></div>
+
+  <script>
+    // 1. URL WEB APP APPS SCRIPT KAMU
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxgeyZtezLXZq_GoobETMZ4cuq3GFMmpWKJt6OY1wxJygMxnDzl8U05Tx0RkWAzG9sd/exec';
+    
+    // 2. GANTI DENGAN DOMAIN UNDANGAN UTAMA KAMU (tanpa garis miring di akhir)
+    const DOMAIN_UNDANGAN = 'https://contohdomain.com';
+
+    // 3. DEFAULT TEMPLATE PESAN UNDANGAN
+    const DEFAULT_TEMPLATE = `Assalamu'alaikum Wr. Wb.\n\nKepada Yth.\n*{nama}*\n\nTanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada acara pernikahan kami.\n\nInfo lengkap & konfirmasi kehadiran (RSVP):\n{link}\n\nMerupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.\n\nTerima kasih.\n*Sami & Salwa*`;
+
+    let adminPin = sessionStorage.getItem('rsvp_admin_pin') || '';
+    let allGuests = [];
+    let toastTimer = null;
+
+    document.getElementById('display-domain').textContent = `${DOMAIN_UNDANGAN}?id=...`;
+    const templateBox = document.getElementById('wa-template');
+    templateBox.value = localStorage.getItem('rsvp_wa_template') || DEFAULT_TEMPLATE;
+
+    // Tutup otomatis template di layar HP kecil saat pertama buka agar langsung lihat daftar tamu
+    if (window.innerWidth < 640) {
+      document.querySelector('details').removeAttribute('open');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+    }
+
+    function saveTemplate() {
+      localStorage.setItem('rsvp_wa_template', templateBox.value);
+    }
+
+    function resetTemplate() {
+      if (confirm('Kembalikan template teks ke bawaan awal?')) {
+        templateBox.value = DEFAULT_TEMPLATE;
+        saveTemplate();
+        showToast('Template dikembalikan ke default');
+      }
+    }
+
+    if (adminPin) {
+      showDashboard();
+    }
+
+    // LOGIN
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      adminPin = document.getElementById('pin-input').value.trim();
+      sessionStorage.setItem('rsvp_admin_pin', adminPin);
+      showDashboard();
+    });
+
+    function logout() {
+      sessionStorage.removeItem('rsvp_admin_pin');
+      location.reload();
+    }
+
+    function showDashboard() {
+      document.getElementById('login-box').classList.add('hidden');
+      document.getElementById('admin-panel').classList.remove('hidden');
+      loadGuests();
+    }
+
+    // UPDATE STATISTIK RINGKAS
+    function updateStats() {
+      const activeGuests = allGuests.filter(g => g.status !== 'hidden');
+      const total = activeGuests.length;
+      const hadir = activeGuests.filter(g => g.kehadiran === 'Hadir').length;
+      const tidak = activeGuests.filter(g => g.kehadiran === 'Tidak Hadir').length;
+      const belum = activeGuests.filter(g => !g.kehadiran).length;
+
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-hadir').textContent = hadir;
+      document.getElementById('stat-tidak').textContent = tidak;
+      document.getElementById('stat-belum').textContent = belum;
+    }
+
+    // READ: Ambil semua data tamu
+    async function loadGuests() {
+      const loading = document.getElementById('table-loading');
+      const container = document.getElementById('guest-cards-container');
+      const emptyState = document.getElementById('empty-state');
+
+      loading.classList.remove('hidden');
+      container.classList.add('hidden');
+      emptyState.classList.add('hidden');
+
+      try {
+        const res = await fetch(`${SCRIPT_URL}?action=list&pin=${encodeURIComponent(adminPin)}`);
+        const result = await res.json();
+
+        if (result.status === 'error') {
+          alert(result.message);
+          logout();
+          return;
+        }
+
+        allGuests = result.data || [];
+        loading.classList.add('hidden');
+        container.classList.remove('hidden');
+        updateStats();
+        renderCards();
+      } catch (err) {
+        loading.textContent = 'Gagal memuat data dari server.';
+      }
+    }
+
+    // RENDER DAFTAR TAMU SEBAGAI CARD MOBILE-FIRST
+    function renderCards() {
+      const keyword = document.getElementById('search-input').value.toLowerCase();
+      const statusFilter = document.getElementById('filter-status').value;
+      const hadirFilter = document.getElementById('filter-kehadiran').value;
+      const container = document.getElementById('guest-cards-container');
+      const emptyState = document.getElementById('empty-state');
+
+      const filtered = allGuests.filter(g => {
+        const matchStatus = (statusFilter === 'all') || (g.status === statusFilter);
+        const matchText = g.nama_tamu.toLowerCase().includes(keyword) || g.id.toLowerCase().includes(keyword);
+        let matchHadir = true;
+        if (hadirFilter === 'belum') matchHadir = !g.kehadiran;
+        else if (hadirFilter !== 'all') matchHadir = g.kehadiran === hadirFilter;
+
+        return matchStatus && matchText && matchHadir;
+      });
+
+      document.getElementById('count-tamu').textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      container.innerHTML = filtered.map(g => {
+        const isHidden = g.status === 'hidden';
+
+        let hadirBadge = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-500">Belum isi</span>';
+        if (g.kehadiran === 'Hadir') {
+          hadirBadge = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-800">Hadir</span>';
+        } else if (g.kehadiran) {
+          hadirBadge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">${escapeHtml(g.kehadiran)}</span>`;
+        }
+
+        const statusBadge = isHidden
+          ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-200 text-slate-600">Hidden</span>'
+          : '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-700">Aktif</span>';
+
+        let waktuText = '';
+        if (g.waktu_submit) {
+          const parsedDate = new Date(g.waktu_submit);
+          if (!isNaN(parsedDate) && String(g.waktu_submit).includes('T')) {
+            waktuText = parsedDate.toLocaleString('id-ID', {
+              day: '2-digit', month: '2-digit', year: 'numeric',
+              hour: '2-digit', minute: '2-digit'
+            }) + ' WIB';
+          } else {
+            waktuText = escapeHtml(g.waktu_submit);
+          }
+        }
+
+        return `
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between transition ${isHidden ? 'opacity-60 bg-slate-50' : ''}">
+            <div>
+              <!-- Header Card: Nama & Badge -->
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-bold text-base text-slate-900 leading-snug">${escapeHtml(g.nama_tamu)}</h3>
+                  <div class="flex items-center gap-1.5 mt-1">
+                    <span class="font-mono text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded">ID: ${escapeHtml(g.id)}</span>
+                    ${statusBadge}
+                  </div>
+                </div>
+                <div class="shrink-0">${hadirBadge}</div>
+              </div>
+
+              <!-- Isi Pesan / Ucapan -->
+              <div class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs sm:text-sm text-slate-700">
+                ${g.pesan
+                  ? `<p class="whitespace-pre-line break-words leading-relaxed">${escapeHtml(g.pesan)}</p>`
+                  : `<p class="text-slate-400 italic">Belum menulis ucapan & konfirmasi.</p>`}
+                ${waktuText ? `<span class="block text-[11px] text-slate-400 mt-2">🕒 ${waktuText}</span>` : ''}
+              </div>
+            </div>
+
+            <!-- Footer Card: Tombol Bagikan & Kelola -->
+            <div class="mt-3.5 pt-3 border-t border-slate-100 space-y-2">
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="copyLinkOnly('${g.id}')"
+                  class="py-2 px-3 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">
+                  🔗 Copy Link
+                </button>
+                <button onclick="copyTextMessage('${g.id}')"
+                  class="py-2 px-3 rounded-xl text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition">
+                  💬 Copy Teks
+                </button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="openEditModal('${g.id}')"
+                  class="py-1.5 px-3 rounded-xl text-xs font-semibold bg-sky-50 hover:bg-sky-100 text-sky-700 transition">
+                  ✏️ Edit
+                </button>
+                <button onclick="toggleHide('${g.id}')"
+                  class="py-1.5 px-3 rounded-xl text-xs font-semibold transition ${isHidden ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200' : 'bg-rose-50 text-rose-700 hover:bg-rose-100'}">
+                  ${isHidden ? '👁️ Unhide' : '🙈 Hide'}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // CREATE: Tambah Tamu
+    document.getElementById('create-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btn-create');
+      const namaInput = document.getElementById('new-nama');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'create',
+            pin: adminPin,
+            nama_tamu: namaInput.value.trim()
+          })
+        });
+        const result = await res.json();
+        if (result.status === 'success') {
+          showToast(`Tamu ditambahkan (ID: ${result.data.id})`);
+          namaInput.value = '';
+          loadGuests();
+        } else {
+          alert(result.message);
+        }
+      } catch (err) {
+        alert('Gagal menambah tamu.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '+ Tambah & Generate ID';
+      }
+    });
+
+    // UPDATE: Buka Modal & Simpan Perubahan
+    function openEditModal(id) {
+      const guest = allGuests.find(g => g.id === id);
+      if (!guest) return;
+      document.getElementById('edit-id').value = guest.id;
+      document.getElementById('edit-id-label').textContent = guest.id;
+      document.getElementById('edit-nama').value = guest.nama_tamu;
+      document.getElementById('edit-kehadiran').value = guest.kehadiran || '';
+      document.getElementById('edit-pesan').value = guest.pesan || '';
+      document.getElementById('edit-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeEditModal() {
+      document.getElementById('edit-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    document.getElementById('edit-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'edit-modal') closeEditModal();
+    });
+
+    document.getElementById('edit-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btn-save-edit');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'update',
+            pin: adminPin,
+            id: document.getElementById('edit-id').value,
+            nama_tamu: document.getElementById('edit-nama').value.trim(),
+            kehadiran: document.getElementById('edit-kehadiran').value,
+            pesan: document.getElementById('edit-pesan').value.trim()
+          })
+        });
+        const result = await res.json();
+        if (result.status === 'success') {
+          showToast('Data tamu diperbarui');
+          closeEditModal();
+          loadGuests();
+        } else {
+          alert(result.message);
+        }
+      } catch (err) {
+        alert('Gagal memperbarui data.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan';
+      }
+    });
+
+    // HIDE / UNHIDE
+    async function toggleHide(id) {
+      const guest = allGuests.find(g => g.id === id);
+      const aksiText = guest.status === 'hidden' ? 'mengaktifkan kembali' : 'menyembunyikan (hide)';
+      if (!confirm(`Yakin ingin ${aksiText} tamu "${guest.nama_tamu}"?`)) return;
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'toggle_hide',
+            pin: adminPin,
+            id: id
+          })
+        });
+        const result = await res.json();
+        if (result.status === 'success') {
+          showToast(result.message);
+          loadGuests();
+        } else {
+          alert(result.message);
+        }
+      } catch (err) {
+        alert('Gagal mengubah status tamu.');
+      }
+    }
+
+    // Copy Link Saja
+    function copyLinkOnly(id) {
+      const cleanDomain = DOMAIN_UNDANGAN.replace(/\/+$/, '');
+      const url = `${cleanDomain}?id=${id}`;
+      navigator.clipboard.writeText(url);
+      showToast(`Link disalin: ${url}`);
+    }
+
+    // Copy Teks Undangan Siap Paste
+    function copyTextMessage(id) {
+      const guest = allGuests.find(g => g.id === id);
+      if (!guest) return;
+
+      const cleanDomain = DOMAIN_UNDANGAN.replace(/\/+$/, '');
+      const url = `${cleanDomain}?id=${guest.id}`;
+      const rawTemplate = document.getElementById('wa-template').value;
+
+      const finalMessage = rawTemplate
+        .replace(/\{nama\}/g, guest.nama_tamu)
+        .replace(/\{link\}/g, url);
+
+      navigator.clipboard.writeText(finalMessage);
+      showToast(`Teks untuk "${guest.nama_tamu}" disalin!`);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
