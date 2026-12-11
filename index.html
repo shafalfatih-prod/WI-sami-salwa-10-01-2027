@@ -3,434 +3,375 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Form Order Undangan Digital</title>
-  <style>
-    :root {
-      --primary: #10b981;
-      --primary-hover: #059669;
-      --bg-color: #f3f4f6;
-      --card-bg: #ffffff;
-      --text-main: #1f2937;
-      --text-muted: #6b7280;
-      --border-color: #d1d5db;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg-color);
-      color: var(--text-main);
-      padding: 20px 15px;
-      line-height: 1.5;
-    }
-
-    .container {
-      max-width: 600px;
-      margin: 0 auto;
-      background: var(--card-bg);
-      padding: 30px 25px;
-      border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
-    }
-
-    .header {
-      text-align: center;
-      margin-bottom: 25px;
-    }
-
-    .header h1 {
-      font-size: 1.5rem;
-      color: var(--text-main);
-      margin-bottom: 6px;
-    }
-
-    .header p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    .section-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--primary-hover);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin: 22px 0 12px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid #e5e7eb;
-    }
-
-    .form-group {
-      margin-bottom: 15px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    label span.req {
-      color: #ef4444;
-    }
-
-    input[type="text"],
-    input[type="tel"],
-    input[type="date"],
-    input[type="time"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      font-size: 0.95rem;
-      color: var(--text-main);
-      background-color: #fff;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
-    }
-
-    .radio-group {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .radio-card {
-      position: relative;
-    }
-
-    .radio-card input[type="radio"] {
-      position: absolute;
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-
-    .radio-card label {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 10px;
-      border: 2px solid var(--border-color);
-      border-radius: 10px;
-      cursor: pointer;
-      text-align: center;
-      font-weight: 600;
-      transition: all 0.2s;
-      margin: 0;
-    }
-
-    .radio-card label small {
-      font-weight: 400;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .radio-card input[type="radio"]:checked + label {
-      border-color: var(--primary);
-      background-color: #ecfdf5;
-      color: var(--primary-hover);
-    }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .hidden {
-      display: none;
-    }
-
-    .btn-submit {
-      width: 100%;
-      padding: 14px;
-      background-color: var(--primary);
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: background-color 0.2s, transform 0.1s;
-    }
-
-    .btn-submit:hover {
-      background-color: var(--primary-hover);
-    }
-
-    .btn-submit:active {
-      transform: scale(0.99);
-    }
-
-    @media (max-width: 480px) {
-      .row-2, .radio-group {
-        grid-template-columns: 1fr;
-      }
-      .container {
-        padding: 22px 18px;
-      }
-    }
-  </style>
+  <title>Form Order Undangan Digital (Mode Testing)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
+<body class="bg-slate-100 text-slate-800 antialiased py-8 px-4">
 
-  <div class="container">
-    <div class="header">
-      <h1>Form Order Undangan Digital</h1>
-      <p>Silakan lengkapi data di bawah ini untuk memesan undangan Web atau Video.</p>
+  <div class="max-w-xl mx-auto bg-white rounded-2xl shadow-lg border border-slate-200/60 overflow-hidden">
+    
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-emerald-600 to-teal-600 px-6 py-7 text-white text-center">
+      <h1 class="text-2xl font-bold tracking-tight">Form Order Undangan Digital</h1>
+      <p class="text-emerald-50 text-sm mt-1">Lengkapi data di bawah ini untuk memesan undangan Web atau Video</p>
+      
+      <!-- Baris Tombol Testing Cepat -->
+      <div class="mt-4 flex justify-center gap-2">
+        <button type="button" onclick="isiContohData()" class="bg-white/20 hover:bg-white/30 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition cursor-pointer">
+          ⚡ Isi Data Contoh
+        </button>
+        <button type="button" onclick="kosongkanForm()" class="bg-black/20 hover:bg-black/30 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition cursor-pointer">
+          🗑️ Kosongkan Form
+        </button>
+      </div>
     </div>
 
-    <form id="orderForm">
-      <!-- 1. Jenis Layanan -->
-      <div class="section-title">1. Pilihan Layanan</div>
-      <div class="form-group">
-        <label>Jenis Undangan <span class="req">*</span></label>
-        <div class="radio-group">
-          <div class="radio-card">
-            <input type="radio" id="jenisWeb" name="jenis_undangan" value="Undangan Website" checked onchange="toggleFields()">
-            <label for="jenisWeb">
-              🌐 Undangan Website
-              <small>Link aktif, RSVP, Peta & Galeri</small>
+    <form id="orderForm" class="p-6 sm:p-8 space-y-6">
+      
+      <!-- 1. Pilihan Layanan -->
+      <div>
+        <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-600 border-b border-slate-200 pb-2 mb-4">
+          1. Pilihan Layanan
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+          <label class="cursor-pointer">
+            <input type="radio" id="jenisWeb" name="jenis_undangan" value="Undangan Website" checked onchange="toggleFields()" class="peer sr-only">
+            <div class="p-4 rounded-xl border-2 border-slate-200 peer-checked:border-emerald-500 peer-checked:bg-emerald-50/70 transition-all text-center">
+              <div class="font-bold text-slate-800 peer-checked:text-emerald-700">🌐 Undangan Website</div>
+              <div class="text-xs text-slate-500 mt-1">Link aktif, RSVP, Peta & Galeri</div>
+            </div>
+          </label>
+
+          <label class="cursor-pointer">
+            <input type="radio" id="jenisVideo" name="jenis_undangan" value="Undangan Video" onchange="toggleFields()" class="peer sr-only">
+            <div class="p-4 rounded-xl border-2 border-slate-200 peer-checked:border-emerald-500 peer-checked:bg-emerald-50/70 transition-all text-center">
+              <div class="font-bold text-slate-800 peer-checked:text-emerald-700">🎬 Undangan Video</div>
+              <div class="text-xs text-slate-500 mt-1">Format MP4 (Story / Reels / WA)</div>
+            </div>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="kategoriAcara" class="block text-sm font-semibold text-slate-700 mb-1">
+              Kategori Acara <span class="text-rose-500">*</span>
             </label>
+            <select id="kategoriAcara" required class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none bg-white">
+              <option value="Pernikahan (Wedding)" selected>Pernikahan (Wedding)</option>
+              <option value="Lamaran / Tunangan">Lamaran / Tunangan</option>
+              <option value="Khitanan / Sunatan">Khitanan / Sunatan</option>
+              <option value="Aqiqah / Syukuran">Aqiqah / Syukuran</option>
+              <option value="Ulang Tahun">Ulang Tahun</option>
+              <option value="Acara Lainnya">Acara Lainnya</option>
+            </select>
           </div>
-          <div class="radio-card">
-            <input type="radio" id="jenisVideo" name="jenis_undangan" value="Undangan Video" onchange="toggleFields()">
-            <label for="jenisVideo">
-              🎬 Undangan Video
-              <small>Format MP4 (Story / Reels / WA)</small>
+
+          <div>
+            <label for="temaDesain" class="block text-sm font-semibold text-slate-700 mb-1">
+              Kode / Nama Tema
             </label>
+            <input type="text" id="temaDesain" value="Royal Sage Floral (Kode: RS-04)" placeholder="Contoh: Floral Sage" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none">
           </div>
         </div>
-      </div>
 
-      <div class="row-2">
-        <div class="form-group">
-          <label for="kategoriAcara">Kategori Acara <span class="req">*</span></label>
-          <select id="kategoriAcara" required>
-            <option value="Pernikahan (Wedding)">Pernikahan (Wedding)</option>
-            <option value="Lamaran / Tunangan">Lamaran / Tunangan</option>
-            <option value="Khitanan / Sunatan">Khitanan / Sunatan</option>
-            <option value="Aqiqah / Syukuran">Aqiqah / Syukuran</option>
-            <option value="Ulang Tahun">Ulang Tahun</option>
-            <option value="Acara Lainnya">Acara Lainnya</option>
+        <!-- Khusus Web -->
+        <div id="webOnlyFields" class="mt-4">
+          <label for="requestDomain" class="block text-sm font-semibold text-slate-700 mb-1">
+            Request Nama Link / Subdomain
+          </label>
+          <input type="text" id="requestDomain" value="rizky-nabila" placeholder="Contoh: andi-siti (tanpa spasi)" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none">
+        </div>
+
+        <!-- Khusus Video -->
+        <div id="videoOnlyFields" class="mt-4 hidden">
+          <label for="rasioVideo" class="block text-sm font-semibold text-slate-700 mb-1">
+            Ukuran / Rasio Video
+          </label>
+          <select id="rasioVideo" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none bg-white">
+            <option value="Portrait 9:16 (Story WA / IG / TikTok)" selected>Portrait 9:16 (Story WA / IG / TikTok)</option>
+            <option value="Square 1:1 (Feed IG)">Square 1:1 (Feed IG)</option>
+            <option value="Landscape 16:9 (YouTube / TV)">Landscape 16:9 (YouTube / TV)</option>
           </select>
         </div>
-
-        <div class="form-group">
-          <label for="temaDesain">Kode / Nama Tema Desain</label>
-          <input type="text" id="temaDesain" placeholder="Contoh: Floral Sage / Adat Jawa">
-        </div>
-      </div>
-
-      <!-- Field Khusus Web -->
-      <div id="webOnlyFields" class="form-group">
-        <label for="requestDomain">Request Nama Link / Subdomain</label>
-        <input type="text" id="requestDomain" placeholder="Contoh: andi-siti (tanpa spasi)">
-      </div>
-
-      <!-- Field Khusus Video -->
-      <div id="videoOnlyFields" class="form-group hidden">
-        <label for="rasioVideo">Ukuran / Rasio Video</label>
-        <select id="rasioVideo">
-          <option value="Portrait 9:16 (Story WA / IG / TikTok)">Portrait 9:16 (Story WA / IG / TikTok)</option>
-          <option value="Square 1:1 (Feed IG)">Square 1:1 (Feed IG)</option>
-          <option value="Landscape 16:9 (YouTube / TV)">Landscape 16:9 (YouTube / TV)</option>
-        </select>
       </div>
 
       <!-- 2. Data Pemesan -->
-      <div class="section-title">2. Data Pemesan</div>
-      <div class="row-2">
-        <div class="form-group">
-          <label for="namaPemesan">Nama Pemesan <span class="req">*</span></label>
-          <input type="text" id="namaPemesan" required placeholder="Nama lengkap Anda">
-        </div>
-        <div class="form-group">
-          <label for="noWaPemesan">Nomor WhatsApp Aktif <span class="req">*</span></label>
-          <input type="tel" id="noWaPemesan" required placeholder="0812xxxxxxxx">
-        </div>
-      </div>
-
-      <!-- 3. Detail Mempelai / Yang Berhajat -->
-      <div class="section-title">3. Data Mempelai / Acara</div>
-      <div class="form-group">
-        <label for="namaPria">Nama Mempelai Pria / Nama Anak (Jika Khitan/Aqiqah) <span class="req">*</span></label>
-        <input type="text" id="namaPria" required placeholder="Nama lengkap & gelar (jika ada)">
-      </div>
-
-      <div class="form-group">
-        <label for="ortuPria">Nama Orang Tua Mempelai Pria / Anak</label>
-        <input type="text" id="ortuPria" placeholder="Putra dari Bapak ... & Ibu ...">
-      </div>
-
-      <div class="form-group">
-        <label for="namaWanita">Nama Mempelai Wanita (Kosongkan jika bukan pernikahan)</label>
-        <input type="text" id="namaWanita" placeholder="Nama lengkap & gelar (jika ada)">
-      </div>
-
-      <div class="form-group">
-        <label for="ortuWanita">Nama Orang Tua Mempelai Wanita</label>
-        <input type="text" id="ortuWanita" placeholder="Putri dari Bapak ... & Ibu ...">
-      </div>
-
-      <!-- 4. Waktu & Lokasi Acara -->
-      <div class="section-title">4. Waktu & Lokasi Acara</div>
-      <div class="row-2">
-        <div class="form-group">
-          <label for="tanggalAcara">Tanggal Acara Utama <span class="req">*</span></label>
-          <input type="date" id="tanggalAcara" required>
-        </div>
-        <div class="form-group">
-          <label for="waktuAcara">Waktu / Jam Acara <span class="req">*</span></label>
-          <input type="text" id="waktuAcara" required placeholder="Contoh: 08.00 WIB - Selesai">
+      <div>
+        <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-600 border-b border-slate-200 pb-2 mb-4">
+          2. Data Pemesan
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="namaPemesan" class="block text-sm font-semibold text-slate-700 mb-1">
+              Nama Pemesan <span class="text-rose-500">*</span>
+            </label>
+            <input type="text" id="namaPemesan" value="Rizky Pratama" required placeholder="Nama lengkap Anda" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none">
+          </div>
+          <div>
+            <label for="noWaPemesan" class="block text-sm font-semibold text-slate-700 mb-1">
+              Nomor WhatsApp Aktif <span class="text-rose-500">*</span>
+            </label>
+            <input type="tel" id="noWaPemesan" value="081234567890" required placeholder="0812xxxxxxxx" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none">
+          </div>
         </div>
       </div>
 
-      <div class="form-group">
-        <label for="lokasiAcara">Nama Gedung / Alamat Lengkap Lokasi <span class="req">*</span></label>
-        <textarea id="lokasiAcara" rows="2" required placeholder="Contoh: Gedung Serbaguna Melati, Jl. Sudirman No. 10, Jakarta"></textarea>
+      <!-- 3. Data Mempelai / Acara -->
+      <div>
+        <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-600 border-b border-slate-200 pb-2 mb-4">
+          3. Data Mempelai / Yang Berhajat
+        </h2>
+        <div class="space-y-4">
+          <div>
+            <label for="namaPria" class="block text-sm font-semibold text-slate-700 mb-1">
+              Nama Mempelai Pria / Nama Anak <span class="text-rose-500">*</span>
+            </label>
+            <input type="text" id="namaPria" value="Rizky Pratama, S.Kom." required placeholder="Nama lengkap dan gelar (jika ada)" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none">
+          </div>
+
+          <div>
+            <label for="ortuPria" class="block text-sm font-semibold text-slate-700 mb-1">
+              Nama Orang Tua Pria / Anak
+            </label>
+            <input type="text" id="ortuPria" value="Putra Pertama dari Bapak H. Hendra Wijaya & Ibu Hj. Siti Aminah" placeholder="Putra dari Bapak ... dan Ibu ..." class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none">
+          </div>
+
+          <div>
+            <label for="namaWanita" class="block text-sm font-semibold text-slate-700 mb-1">
+              Nama Mempelai Wanita <span class="text-xs font-normal text-slate-400">(Kosongkan jika bukan pernikahan)</span>
+            </label>
+            <input type="text" id="namaWanita" value="Nabila Putri Azzahra, S.E." placeholder="Nama lengkap dan gelar (jika ada)" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none">
+          </div>
+
+          <div>
+            <label for="ortuWanita" class="block text-sm font-semibold text-slate-700 mb-1">
+              Nama Orang Tua Wanita
+            </label>
+            <input type="text" id="ortuWanita" value="Putri Kedua dari Bapak Drs. Bambang Sutrisno & Ibu Ratna Dewi" placeholder="Putri dari Bapak ... dan Ibu ..." class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none">
+          </div>
+        </div>
       </div>
 
-      <div class="form-group">
-        <label for="linkMaps">Link Google Maps (Opsional)</label>
-        <input type="text" id="linkMaps" placeholder="https://maps.app.goo.gl/...">
+      <!-- 4. Waktu & Lokasi -->
+      <div>
+        <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-600 border-b border-slate-200 pb-2 mb-4">
+          4. Waktu & Lokasi Acara
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+          <div>
+            <label for="tanggalAcara" class="block text-sm font-semibold text-slate-700 mb-1">
+              Tanggal Acara Utama <span class="text-rose-500">*</span>
+            </label>
+            <input type="date" id="tanggalAcara" value="2026-12-27" required class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none">
+          </div>
+          <div>
+            <label for="waktuAcara" class="block text-sm font-semibold text-slate-700 mb-1">
+              Waktu / Jam <span class="text-rose-500">*</span>
+            </label>
+            <input type="text" id="waktuAcara" value="Akad 08.00 WIB | Resepsi 11.00 - 14.00 WIB" required placeholder="Contoh: 08.00 WIB - Selesai" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none">
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label for="lokasiAcara" class="block text-sm font-semibold text-slate-700 mb-1">
+              Nama Gedung / Alamat Lengkap <span class="text-rose-500">*</span>
+            </label>
+            <textarea id="lokasiAcara" rows="2" required placeholder="Contoh: Gedung Serbaguna Melati, Jl. Sudirman No. 10, Jakarta" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none">Grand Ballroom Hotel Kartika, Jl. Gatot Subroto Kav. 45, Jakarta Selatan</textarea>
+          </div>
+
+          <div>
+            <label for="linkMaps" class="block text-sm font-semibold text-slate-700 mb-1">
+              Link Google Maps <span class="text-xs font-normal text-slate-400">(Opsional)</span>
+            </label>
+            <input type="text" id="linkMaps" value="https://maps.app.goo.gl/ContohLokasiAcara123" placeholder="https://maps.app.goo.gl/..." class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none">
+          </div>
+        </div>
       </div>
 
       <!-- 5. Tambahan -->
-      <div class="section-title">5. Tambahan & Catatan</div>
-      <div class="form-group">
-        <label for="backsound">Request Lagu / Backsound</label>
-        <input type="text" id="backsound" placeholder="Judul lagu & penyanyi">
+      <div>
+        <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-600 border-b border-slate-200 pb-2 mb-4">
+          5. Tambahan & Catatan
+        </h2>
+        <div class="space-y-4">
+          <div>
+            <label for="backsound" class="block text-sm font-semibold text-slate-700 mb-1">
+              Request Lagu / Backsound
+            </label>
+            <input type="text" id="backsound" value="Shane Filan - Beautiful In White (Instrumental)" placeholder="Judul lagu dan penyanyi" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none">
+          </div>
+
+          <div>
+            <label for="catatan" class="block text-sm font-semibold text-slate-700 mb-1">
+              Catatan Tambahan
+            </label>
+            <textarea id="catatan" rows="3" placeholder="Info jadwal akad/resepsi terpisah, no. rekening amplop digital, dll..." class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none">Amplop Digital BCA: 1234567890 a.n. Rizky Pratama. Jumlah foto galeri 8 foto.</textarea>
+          </div>
+        </div>
       </div>
 
-      <div class="form-group">
-        <label for="catatan">Catatan Tambahan (Info Akad/Resepsi terpisah, No. Rekening Amplop Digital, dll)</label>
-        <textarea id="catatan" rows="3" placeholder="Tulis detail tambahan di sini..."></textarea>
+      <!-- Tombol Aksi -->
+      <div class="pt-2 space-y-3">
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold py-3.5 px-5 rounded-xl shadow-md shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer">
+          <span>📲 Kirim Order ke WhatsApp</span>
+        </button>
+
+        <button type="button" onclick="salinFormat()" id="btnCopy" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 px-5 rounded-xl text-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+          <span>📋 Salin Format Order (Cadangan)</span>
+        </button>
       </div>
 
-      <button type="submit" class="btn-submit">
-        <span>📲 Kirim Order ke WhatsApp</span>
-      </button>
     </form>
   </div>
 
   <script>
-    // Menampilkan/menyembunyikan input khusus Web atau Video
     function toggleFields() {
       const isWeb = document.getElementById('jenisWeb').checked;
-      const webFields = document.getElementById('webOnlyFields');
-      const videoFields = document.getElementById('videoOnlyFields');
-
-      if (isWeb) {
-        webFields.classList.remove('hidden');
-        videoFields.classList.add('hidden');
-      } else {
-        webFields.classList.add('hidden');
-        videoFields.classList.remove('hidden');
-      }
+      document.getElementById('webOnlyFields').classList.toggle('hidden', !isWeb);
+      document.getElementById('videoOnlyFields').classList.toggle('hidden', isWeb);
     }
 
-    // Format tanggal ke Bahasa Indonesia (YYYY-MM-DD -> DD-MM-YYYY)
-    function formatTanggal(dateStr) {
+    function isiContohData() {
+      document.getElementById('jenisWeb').checked = true;
+      toggleFields();
+      document.getElementById('kategoriAcara').value = 'Pernikahan (Wedding)';
+      document.getElementById('temaDesain').value = 'Royal Sage Floral (Kode: RS-04)';
+      document.getElementById('requestDomain').value = 'rizky-nabila';
+      document.getElementById('namaPemesan').value = 'Rizky Pratama';
+      document.getElementById('noWaPemesan').value = '081234567890';
+      document.getElementById('namaPria').value = 'Rizky Pratama, S.Kom.';
+      document.getElementById('ortuPria').value = 'Putra Pertama dari Bapak H. Hendra Wijaya & Ibu Hj. Siti Aminah';
+      document.getElementById('namaWanita').value = 'Nabila Putri Azzahra, S.E.';
+      document.getElementById('ortuWanita').value = 'Putri Kedua dari Bapak Drs. Bambang Sutrisno & Ibu Ratna Dewi';
+      document.getElementById('tanggalAcara').value = '2026-12-27';
+      document.getElementById('waktuAcara').value = 'Akad 08.00 WIB | Resepsi 11.00 - 14.00 WIB';
+      document.getElementById('lokasiAcara').value = 'Grand Ballroom Hotel Kartika, Jl. Gatot Subroto Kav. 45, Jakarta Selatan';
+      document.getElementById('linkMaps').value = 'https://maps.app.goo.gl/ContohLokasiAcara123';
+      document.getElementById('backsound').value = 'Shane Filan - Beautiful In White (Instrumental)';
+      document.getElementById('catatan').value = 'Amplop Digital BCA: 1234567890 a.n. Rizky Pratama. Jumlah foto galeri 8 foto.';
+    }
+
+    function kosongkanForm() {
+      document.getElementById('orderForm').reset();
+      document.getElementById('temaDesain').value = '';
+      document.getElementById('requestDomain').value = '';
+      document.getElementById('namaPemesan').value = '';
+      document.getElementById('noWaPemesan').value = '';
+      document.getElementById('namaPria').value = '';
+      document.getElementById('ortuPria').value = '';
+      document.getElementById('namaWanita').value = '';
+      document.getElementById('ortuWanita').value = '';
+      document.getElementById('tanggalAcara').value = '';
+      document.getElementById('waktuAcara').value = '';
+      document.getElementById('lokasiAcara').value = '';
+      document.getElementById('linkMaps').value = '';
+      document.getElementById('backsound').value = '';
+      document.getElementById('catatan').value = '';
+      toggleFields();
+    }
+
+    function formatTanggalIndo(dateStr) {
       if (!dateStr) return '-';
-      const parts = dateStr.split('-');
-      return `${parts[2]}-${parts[1]}-${parts[0]}`;
+      const bulan = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+      const [tahun, bln, tgl] = dateStr.split('-');
+      return `${parseInt(tgl, 10)} ${bulan[parseInt(bln, 10) - 1]} ${tahun}`;
     }
 
-    // Proses submit form ke WhatsApp
-    document.getElementById('orderForm').addEventListener('submit', function(e) {
-      e.preventDefault();
+    function cleanText(str) {
+      if (!str || !str.trim()) return '-';
+      return str.trim().replace(/\r?\n|\r/g, ' ');
+    }
 
-      // Nomor tujuan WhatsApp (format internasional tanpa + atau spasi)
-      const adminWa = '6289515809435';
-
-      // Ambil nilai dari form
+    function buatPesanWhatsApp() {
       const jenisUndangan = document.querySelector('input[name="jenis_undangan"]:checked').value;
       const kategoriAcara = document.getElementById('kategoriAcara').value;
-      const temaDesain = document.getElementById('temaDesain').value.trim() || '-';
-      
+      const temaDesain = cleanText(document.getElementById('temaDesain').value);
+
       const isWeb = document.getElementById('jenisWeb').checked;
-      const spesifikasiKhusus = isWeb 
-        ? `*Request Link:* ${document.getElementById('requestDomain').value.trim() || '-'}`
-        : `*Rasio Video:* ${document.getElementById('rasioVideo').value}`;
+      const detailKhususLabel = isWeb ? 'Request Link' : 'Rasio Video';
+      const detailKhususVal = isWeb
+        ? cleanText(document.getElementById('requestDomain').value)
+        : document.getElementById('rasioVideo').value;
 
-      const namaPemesan = document.getElementById('namaPemesan').value.trim();
-      const noWaPemesan = document.getElementById('noWaPemesan').value.trim();
+      const namaPemesan = cleanText(document.getElementById('namaPemesan').value);
+      const noWaPemesan = cleanText(document.getElementById('noWaPemesan').value);
 
-      const namaPria = document.getElementById('namaPria').value.trim();
-      const ortuPria = document.getElementById('ortuPria').value.trim() || '-';
-      const namaWanita = document.getElementById('namaWanita').value.trim() || '-';
-      const ortuWanita = document.getElementById('ortuWanita').value.trim() || '-';
+      const namaPria = cleanText(document.getElementById('namaPria').value);
+      const ortuPria = cleanText(document.getElementById('ortuPria').value);
+      const namaWanita = cleanText(document.getElementById('namaWanita').value);
+      const ortuWanita = cleanText(document.getElementById('ortuWanita').value);
 
-      const tanggalAcara = formatTanggal(document.getElementById('tanggalAcara').value);
-      const waktuAcara = document.getElementById('waktuAcara').value.trim();
-      const lokasiAcara = document.getElementById('lokasiAcara').value.trim();
-      const linkMaps = document.getElementById('linkMaps').value.trim() || '-';
+      const tanggalAcara = formatTanggalIndo(document.getElementById('tanggalAcara').value);
+      const waktuAcara = cleanText(document.getElementById('waktuAcara').value);
+      const lokasiAcara = cleanText(document.getElementById('lokasiAcara').value);
+      const linkMaps = cleanText(document.getElementById('linkMaps').value);
 
-      const backsound = document.getElementById('backsound').value.trim() || '-';
-      const catatan = document.getElementById('catatan').value.trim() || '-';
+      const backsound = cleanText(document.getElementById('backsound').value);
+      const catatan = cleanText(document.getElementById('catatan').value);
 
-      // Susun template pesan WhatsApp
-      const pesan = 
-`Halo Admin, saya ingin melakukan *ORDER UNDANGAN DIGITAL* dengan detail berikut:
+      const lines = [
+        'Halo Admin, saya ingin *ORDER UNDANGAN DIGITAL* dengan rincian berikut:',
+        '',
+        '*1. PILIHAN LAYANAN*',
+        `- Jenis Undangan : ${jenisUndangan}`,
+        `- Kategori Acara : ${kategoriAcara}`,
+        `- Tema Desain : ${temaDesain}`,
+        `- ${detailKhususLabel} : ${detailKhususVal}`,
+        '',
+        '*2. DATA PEMESAN*',
+        `- Nama Pemesan : ${namaPemesan}`,
+        `- No. WhatsApp : ${noWaPemesan}`,
+        '',
+        '*3. DATA MEMPELAI / ACARA*',
+        `- Mempelai Pria / Anak : ${namaPria}`,
+        `- Ortu Pria / Anak : ${ortuPria}`,
+        `- Mempelai Wanita : ${namaWanita}`,
+        `- Ortu Wanita : ${ortuWanita}`,
+        '',
+        '*4. WAKTU & LOKASI ACARA*',
+        `- Tanggal : ${tanggalAcara}`,
+        `- Waktu : ${waktuAcara}`,
+        `- Lokasi : ${lokasiAcara}`,
+        `- Google Maps : ${linkMaps}`,
+        '',
+        '*5. TAMBAHAN & CATATAN*',
+        `- Backsound : ${backsound}`,
+        `- Catatan : ${catatan}`,
+        '',
+        'Mohon info langkah selanjutnya untuk pengiriman foto & pembayaran. Terima kasih!'
+      ];
 
-*1. PILIHAN LAYANAN*
-• *Jenis Undangan:* ${jenisUndangan}
-• *Kategori Acara:* ${kategoriAcara}
-• *Tema Desain:* ${temaDesain}
-• ${spesifikasiKhusus}
+      return lines.join('\n');
+    }
 
-*2. DATA PEMESAN*
-• *Nama:* ${namaPemesan}
-• *No. WhatsApp:* ${noWaPemesan}
-
-*3. DATA MEMPELAI / ACARA*
-• *Mempelai Pria / Anak:* ${namaPria}
-• *Ortu Pria / Anak:* ${ortuPria}
-• *Mempelai Wanita:* ${namaWanita}
-• *Ortu Wanita:* ${ortuWanita}
-
-*4. WAKTU & LOKASI*
-• *Tanggal:* ${tanggalAcara}
-• *Waktu:* ${waktuAcara}
-• *Lokasi:* ${lokasiAcara}
-• *Google Maps:* ${linkMaps}
-
-*5. TAMBAHAN*
-• *Backsound:* ${backsound}
-• *Catatan:* ${catatan}
-
-Mohon info langkah selanjutnya (pengiriman foto & pembayaran). Terima kasih!`;
-
-      // Encode pesan ke URL WhatsApp
-      const urlWa = `https://wa.me/${adminWa}?text=${encodeURIComponent(pesan)}`;
-
-      // Buka WhatsApp di tab baru / aplikasi WA
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const adminWa = '6289515809435';
+      const pesan = buatPesanWhatsApp();
+      const urlWa = `https://api.whatsapp.com/send?phone=${adminWa}&text=${encodeURIComponent(pesan)}`;
       window.open(urlWa, '_blank');
     });
+
+    function salinFormat() {
+      const pesan = buatPesanWhatsApp();
+      navigator.clipboard.writeText(pesan).then(() => {
+        const btn = document.getElementById('btnCopy');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<span>✅ Format Berhasil Disalin!</span>';
+        btn.classList.replace('bg-slate-100', 'bg-emerald-100');
+        btn.classList.replace('text-slate-700', 'text-emerald-800');
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.classList.replace('bg-emerald-100', 'bg-slate-100');
+          btn.classList.replace('text-emerald-800', 'text-slate-700');
+        }, 2500);
+      });
+    }
   </script>
 
 </body>
